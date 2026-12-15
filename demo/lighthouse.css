@@ -1,0 +1,98 @@
+/* Only the illustrated cover participates. The footer keeps its own space. */
+.cover:has(.sighting) { position: relative; isolation: isolate; }
+.sighting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font: 500 13px/1.3 "Segoe UI", system-ui, sans-serif;
+  color: #f3f8ff;
+  overflow: hidden;
+}
+.sighting [hidden] { display: none; }
+.sighting-tools {
+  position: absolute;
+  right: clamp(24px, 5cqw, 52px);
+  top: clamp(24px, 4.2cqw, 48px);
+  display: flex;
+  gap: 7px;
+  pointer-events: auto;
+}
+.sighting button {
+  color: #edf7ff;
+  background: #05152c8f;
+  border: 1px solid #cee6ff55;
+  box-shadow: inset 0 0 8px #bbdbff09, 0 2px 9px #0001;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.sighting button:hover, .sighting button:focus-visible { background: #142d4b; border-color: #ddedffbf; color: white; }
+.sighting .signal svg { color: #ffe6ad; }
+@container (max-width: 570px) {
+  .sighting-tools { top: 21px; right: 22px; }
+  .sighting button.signal { font-size: 12px; padding-inline: 10px; }
+}
+@container (max-width: 380px) {
+  .sighting .signal span { font-size: 0; }
+  .sighting .signal span::after { content: "Signal"; font-size: 12px; }
+  .sighting-tools { right: 17px; top: 17px; }
+}
+/* A native modal makes the live page inert while its pixels remain visible. */
+html.tide-locked { overflow: hidden; }
+html.tide-gutter { scrollbar-gutter: stable; }
+dialog.voyage {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+.voyage::backdrop { background: transparent; }
+.voyage > canvas { width: 100%; height: 100%; display: block; }
+.voyage.chasing > canvas { cursor: none; }
+.voyage-tools {
+  display: flex;
+  position: absolute;
+  top: max(11px, env(safe-area-inset-top));
+  right: clamp(6px,3.3vw,64px);
+  background: #071528;
+  padding: 6px;
+  border-radius: 12px;
+  box-shadow: 0 0 24px #07152888;
+  gap: 10px;
+}
+.voyage button {
+  background: #08162be6;
+  color: #eef8ff;
+  border: 1px solid #bde3ff63;
+  border-radius: 30px;
+  padding: 0 16px;
+  height: 42px;
+  box-shadow: 0 2px 18px #01071c4d;
+}
+.voyage button:hover { background: #244563; }
+.voyage .hold { width: 42px; padding: 0; }
+.voyage .hold svg { margin: 0; }
+.voyage .hold[hidden] { display: none; }
+.voyage kbd { font: 12px var(--mono); color: #b7cce0; margin-left: 10px; }
+.voyage-copy {
+  position: absolute;
+  bottom: max(6%,env(safe-area-inset-bottom));
+  left: clamp(24px,5vw,100px);
+  right: 24px;
+  pointer-events: none;
+  text-shadow: 0 1px 12px #02081d, 0 1px 3px #071029;
+}
+.voyage-title { color: #b0efe9; font: 600 11px/1.7 "Segoe UI",sans-serif; letter-spacing: .25em; text-transform: uppercase; }
+#voyage-hint { font: italic clamp(20px,2.4vw,40px)/1.15 Georgia,serif; color: #f9fbff; letter-spacing: -.036em; margin-top: 8px; }

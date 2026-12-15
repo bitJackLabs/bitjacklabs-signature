@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Signature Lab · bitJackLabs</title>
+  <link rel="stylesheet" href="src/signature.css">
+  <link rel="stylesheet" href="demo/demo.css">
+  <script defer src="src/signature.js"></script>
+  <script defer src="demo/demo.js"></script>
+  <!-- Lighthouse scene (optional) -->
+  <link rel="stylesheet" href="demo/lighthouse.css">
+  <script defer src="demo/coast.js"></script>
+  <script defer src="demo/tide.js"></script>
+  <script defer src="demo/humpback.js"></script>
+  <script defer src="demo/lighthouse.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.4 8.4 0 1 1 1.5 7"/></symbol>
+    <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="13.5" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+    <symbol id="mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.5v15L19 12z"/></symbol>
+    <symbol id="pointer" viewBox="0 0 24 24"><path d="m4 3 16 6-7.2 3.4L10 20zM13 13l7 7"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a4.7 4.7 0 0 0 7 0l3-3a4.8 4.8 0 0 0-7-7l-2 2M14 11a4.7 4.7 0 0 0-7 0l-3 3a4.8 4.8 0 0 0 7 7l2-2"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h3m6 0h9M3 18h9m6 0h3"/><circle cx="9" cy="6" r="3"/><circle cx="15" cy="18" r="3"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="particles" viewBox="0 0 24 24"><circle cx="4" cy="10" r="1.5"/><circle cx="13" cy="5" r="2"/><circle cx="9" cy="18" r="2"/><circle cx="19" cy="15" r="2.5"/><circle cx="11" cy="11.5" r=".7"/></symbol>
+    <symbol id="bounds" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="motion" viewBox="0 0 24 24"><path d="M2 13h5L11 3l4 18 3-8h4"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2v6m0 8v6M2 12h6m8 0h6M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></symbol>
+    <symbol id="type" viewBox="0 0 24 24"><path d="M3 20 10 4h1l7 16M6 14h9m3-5h4m-2 0v11"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap bar">
+      <h1>
+        <svg class="brand" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 8 2 16l8 8m12-16 8 8-8 8M19.5 3l-7 26"/>
+        </svg>
+        bitJackLabs <span>Signature Lab</span>
+      </h1>
+      <div class="actions js-only">
+        <button type="button" id="defaults"><svg aria-hidden="true"><use href="#reset"/></svg>Reset<span class="wide"> defaults</span></button>
+        <button type="button" id="show-export" class="primary"><svg aria-hidden="true"><use href="#export"/></svg>Export JSON</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap lab">
+    <section class="preview" aria-labelledby="preview-title">
+      <div class="heading">
+        <h2 id="preview-title">Live preview</h2>
+        <div class="segmented js-only" role="group" aria-label="Preview width">
+          <button type="button" id="full" aria-label="Full width" title="Full width" aria-pressed="true"><svg aria-hidden="true"><use href="#desktop"/></svg></button>
+          <button type="button" id="narrow" aria-label="Phone width" title="Phone width" aria-pressed="false"><svg aria-hidden="true"><use href="#mobile"/></svg></button>
+        </div>
+      </div>
+      <div class="stage-frame">
+        <article class="journal">
+          <div class="cover">
+            <div class="publication">
+              <svg width="36" height="28" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M1 9q7-7 16 0t18 0M1 15q7-7 16 0t18 0M1 21q7-7 16 0t18 0"/>
+              </svg>
+              Low Tide
+            </div>
+            <div class="story">
+              <p class="category">Field notes <span>№ 017</span></p>
+              <h3>After the Last Light</h3>
+              <p>At dusk, the keeper climbs the iron stairs. Below, the tide turns against the black rock.</p>
+            </div>
+            <!-- Optional lighthouse scene -->
+            <div class="sighting" hidden>
+              <div class="sighting-tools">
+                <button class="signal" type="button" aria-label="Signal the lighthouse">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m8 21 1.6-10h4.8L16 21M6 21h12M8 11h8M9.5 11V6h5v5M8 6l4-4 4 4M2 6l4 1m-4 4 4-1m12-3 4-1m-4 4 4 1"/>
+                  </svg>
+                  <span>Signal the lighthouse</span>
+                </button>
+              </div>
+            </div>
+            <!-- End lighthouse scene -->
+          </div>
+          <footer class="journal-footer">
+            <small>© 2026 Low Tide</small>
+
+            <!-- Reusable signature. -->
+            <span class="bjl-signature">
+              <span class="bjl-credit">Website design &amp;<br> development by</span>
+              <span class="bjl-stage">
+                <a class="bjl-badge" href="https://github.com/bitJackLabs" target="_blank" rel="noopener noreferrer" aria-label="bitJackLabs, website designer and developer">
+                  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 8 2 16l8 8m12-16 8 8-8 8M19.5 3l-7 26"/>
+                  </svg>
+                  <span class="bjl-word">bitJackLabs</span>
+                </a>
+                <canvas aria-hidden="true"></canvas>
+              </span>
+            </span>
+            <!-- End reusable signature. -->
+          </footer>
+        </article>
+      </div>
+      <div class="monitor js-only">
+        <div class="meters">
+          <span id="phase">Idle</span>
+          <span id="total">1075 particles</span>
+          <span id="fps">— fps</span>
+        </div>
+        <button type="button" id="replay"><svg aria-hidden="true"><use href="#play"/></svg>Replay effect</button>
+      </div>
+      <div class="notes">
+        <p class="js-only"><svg aria-hidden="true"><use href="#pointer"/></svg><span id="instructions">Move near the badge to assemble the letters. Click to trigger a burst.</span></p>
+        <p><svg aria-hidden="true"><use href="#link"/></svg><a href="https://github.com/bitJackLabs/bitjacklabs-signature" target="_blank" rel="noopener noreferrer">View Source</a></p>
+      </div>
+      <noscript>Enable JavaScript to tune the effect.</noscript>
+    </section>
+
+    <aside class="js-only" aria-labelledby="controls-title">
+      <div class="heading">
+        <h2 id="controls-title">Tuning controls</h2>
+        <svg aria-hidden="true"><use href="#tune"/></svg>
+      </div>
+      <div id="panel">
+        <fieldset class="preview-options">
+          <legend>Preview only</legend>
+          <label>Motion<select id="preview-motion">
+            <option value="full">Full</option>
+            <option value="click">Click only</option>
+            <option value="static">Static</option>
+          </select></label>
+          <label>Territory<select id="preview-territory">
+            <option value="page">Page-wide</option>
+            <option value="local">Local</option>
+          </select></label>
+        </fieldset>
+        <fieldset class="explanations">
+          <legend>Explanations</legend>
+          <div class="modes">
+            <label><input type="radio" name="explain" value="off"><span>Off</span></label>
+            <label><input type="radio" name="explain" value="casual" checked><span>Casual</span></label>
+            <label><input type="radio" name="explain" value="caveman"><span>Caveman</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </aside>
+  </main>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="heading">
+      <h2 id="export-title">Export settings</h2>
+      <button type="button" id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <textarea readonly spellcheck="false" aria-label="Current settings as JSON" id="json"></textarea>
+    <div class="actions">
+      <a class="button" id="download" download="bitjacklabs-signature.json"><svg aria-hidden="true"><use href="#export"/></svg>Download</a>
+      <button type="button" id="copy-json" class="primary"><svg aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
+    </div>
+    <div role="status" id="copy-status"></div>
+  </dialog>
+  <!-- Lighthouse dialog (optional) -->
+  <dialog class="voyage" aria-label="The celestial whale" aria-describedby="voyage-hint">
+    <canvas aria-hidden="true"></canvas>
+    <div class="voyage-tools">
+      <button type="button" class="hold" aria-label="Pause" title="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+      <button type="button" class="return" autofocus>Exit <kbd>Esc</kbd></button>
+    </div>
+    <div class="voyage-copy" role="status">
+      <div class="voyage-title"></div>
+      <div id="voyage-hint"></div>
+    </div>
+  </dialog>
+  <!-- End lighthouse dialog -->
+</body>
+</html>
