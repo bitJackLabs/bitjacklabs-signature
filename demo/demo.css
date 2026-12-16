@@ -348,3 +348,23 @@ html:not(.ready) .lab { display: block; max-width: 960px; }
 }
 .preview-options select:disabled { opacity: .55; }
 .setting input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }
+
+/* Lab-only button, with the same dimensions as the production anchor. */
+.journal-footer .bjl-badge { appearance: none; min-height: 0; cursor: default; }
+.journal-footer .bjl-badge svg { margin: 0; stroke-width: 3.3; stroke-linecap: butt; }
+.edition { font: 12px var(--mono); letter-spacing: 0; color: var(--muted); }
+.meters { flex-wrap: wrap; row-gap: 8px; }
+.monitor { flex-wrap: wrap; }
+
+/* Presets and conditional controls */
+.setting select {
+  font: inherit; color: #d4e6ff; background: var(--paper);
+  padding: 6px; border-radius: 6px; border: 1px solid #485367;
+}
+.setting:has(:disabled) { opacity: .68; }
+.preset-source { display: block; color: #cdd4df; font-size: .875rem; }
+.preset-source input { display: block; max-width: 100%; margin: 12px 0; }
+#export-dialog { width: min(94vw, 490px); max-height: 93dvh; }
+#export-dialog .actions { flex-wrap: wrap; gap: 8px; }
+#json { height: min(42dvh, 390px); }
+#copy-status { overflow-wrap: anywhere; }

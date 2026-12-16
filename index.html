@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Signature Lab · bitJackLabs</title>
+  <title>Reconstitution · Signature Lab · bitJackLabs</title>
   <link rel="stylesheet" href="src/signature.css">
   <link rel="stylesheet" href="demo/demo.css">
   <script defer src="src/signature.js"></script>
+  <script defer src="demo/tuning.js"></script>
   <script defer src="demo/demo.js"></script>
   <!-- Lighthouse scene (optional) -->
   <link rel="stylesheet" href="demo/lighthouse.css">
@@ -45,14 +46,14 @@
       </h1>
       <div class="actions js-only">
         <button type="button" id="defaults"><svg aria-hidden="true"><use href="#reset"/></svg>Reset<span class="wide"> defaults</span></button>
-        <button type="button" id="show-export" class="primary"><svg aria-hidden="true"><use href="#export"/></svg>Export JSON</button>
+        <button type="button" id="show-export" class="primary"><svg aria-hidden="true"><use href="#export"/></svg>Preset JSON</button>
       </div>
     </div>
   </header>
   <main class="wrap lab">
     <section class="preview" aria-labelledby="preview-title">
       <div class="heading">
-        <h2 id="preview-title">Live preview</h2>
+        <h2 id="preview-title">Reconstitution <span class="edition">v3.0.0</span></h2>
         <div class="segmented js-only" role="group" aria-label="Preview width">
           <button type="button" id="full" aria-label="Full width" title="Full width" aria-pressed="true"><svg aria-hidden="true"><use href="#desktop"/></svg></button>
           <button type="button" id="narrow" aria-label="Phone width" title="Phone width" aria-pressed="false"><svg aria-hidden="true"><use href="#mobile"/></svg></button>
@@ -88,33 +89,33 @@
           <footer class="journal-footer">
             <small>© 2026 Low Tide</small>
 
-            <!-- Reusable signature. -->
+            <!-- Lab preview uses a button. See example.html for a production link. -->
             <span class="bjl-signature">
               <span class="bjl-credit">Website design &amp;<br> development by</span>
               <span class="bjl-stage">
-                <a class="bjl-badge" href="https://github.com/bitJackLabs" target="_blank" rel="noopener noreferrer" aria-label="bitJackLabs, website designer and developer">
+                <button type="button" class="bjl-badge" aria-label="bitJackLabs demonstration" aria-describedby="instructions">
                   <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round" aria-hidden="true">
                     <path d="M10 8 2 16l8 8m12-16 8 8-8 8M19.5 3l-7 26"/>
                   </svg>
                   <span class="bjl-word">bitJackLabs</span>
-                </a>
+                </button>
                 <canvas aria-hidden="true"></canvas>
               </span>
             </span>
-            <!-- End reusable signature. -->
+            <!-- End Lab preview. -->
           </footer>
         </article>
       </div>
       <div class="monitor js-only">
         <div class="meters">
-          <span id="phase">Idle</span>
-          <span id="total">1075 particles</span>
+          <span id="phase">Dormant</span>
+          <span id="total">1050 particles</span>
           <span id="fps">— fps</span>
         </div>
-        <button type="button" id="replay"><svg aria-hidden="true"><use href="#play"/></svg>Replay effect</button>
+        <button type="button" id="replay"><svg aria-hidden="true"><use href="#play"/></svg>Replay cycle</button>
       </div>
       <div class="notes">
-        <p class="js-only"><svg aria-hidden="true"><use href="#pointer"/></svg><span id="instructions">Move near the badge to assemble the letters. Click to trigger a burst.</span></p>
+        <p class="js-only"><svg aria-hidden="true"><use href="#pointer"/></svg><span id="instructions">Approach the badge, then move away to watch the field disperse.</span></p>
         <p><svg aria-hidden="true"><use href="#link"/></svg><a href="https://github.com/bitJackLabs/bitjacklabs-signature" target="_blank" rel="noopener noreferrer">View Source</a></p>
       </div>
       <noscript>Enable JavaScript to tune the effect.</noscript>
@@ -130,7 +131,6 @@
           <legend>Preview only</legend>
           <label>Motion<select id="preview-motion">
             <option value="full">Full</option>
-            <option value="click">Click only</option>
             <option value="static">Static</option>
           </select></label>
           <label>Territory<select id="preview-territory">
@@ -151,13 +151,17 @@
   </main>
   <dialog id="export-dialog" aria-labelledby="export-title">
     <div class="heading">
-      <h2 id="export-title">Export settings</h2>
+      <h2 id="export-title">Import or export JSON</h2>
       <button type="button" id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
-    <textarea readonly spellcheck="false" aria-label="Current settings as JSON" id="json"></textarea>
+    <label class="preset-source">Paste settings below or choose a JSON file (up to 16 KiB).
+      <input id="preset-file" type="file" accept=".json,application/json">
+    </label>
+    <textarea spellcheck="false" aria-label="Preset JSON" id="json"></textarea>
     <div class="actions">
-      <a class="button" id="download" download="bitjacklabs-signature.json"><svg aria-hidden="true"><use href="#export"/></svg>Download</a>
-      <button type="button" id="copy-json" class="primary"><svg aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
+      <a class="button" id="download" download="bitjacklabs-signature-v3.json"><svg aria-hidden="true"><use href="#export"/></svg>Download</a>
+      <button type="button" id="copy-json"><svg aria-hidden="true"><use href="#copy"/></svg>Copy JSON</button>
+      <button type="button" id="apply-json" class="primary">Apply JSON</button>
     </div>
     <div role="status" id="copy-status"></div>
   </dialog>
